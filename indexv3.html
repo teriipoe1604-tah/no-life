@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>🔥 Défi Duo</title>
+
+<style>
+
+body{
+background:#121212;
+color:white;
+font-family:Arial,sans-serif;
+padding:15px;
+margin:0;
+}
+
+.card{
+background:#1f1f1f;
+padding:15px;
+margin-bottom:15px;
+border-radius:12px;
+}
+
+h1,h2{
+color:#ff8800;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:5px 0;
+border:none;
+border-radius:8px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#ff8800;
+color:white;
+border:none;
+border-radius:8px;
+font-size:16px;
+font-weight:bold;
+}
+
+.progress{
+background:#444;
+height:25px;
+border-radius:50px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:limegreen;
+text-align:center;
+line-height:25px;
+font-weight:bold;
+}
+
+.badge{
+display:inline-block;
+padding:8px 15px;
+margin:5px;
+border-radius:20px;
+background:#ff8800;
+}
+
+.coach{
+font-size:18px;
+line-height:1.6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🔥 Défi Duo</h1>
+
+<div class="card">
+<h2>💭 Motivation</h2>
+<p id="citation"></p>
+</div>
+
+<div class="card">
+
+<h2>👤 Poe</h2>
+
+<input type="number"
+step="0.1"
+id="poePoids"
+placeholder="Poids actuel">
+
+<div class="progress">
+<div id="poeBar" class="bar"></div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>👤 Tab</h2>
+
+<input type="number"
+step="0.1"
+id="tabPoids"
+placeholder="Poids actuel">
+
+<div class="progress">
+<div id="tabBar" class="bar"></div>
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>✅ Objectifs du jour</h2>
+
+<label>
+<input type="checkbox" id="soda">
+ Pas de boisson sucrée
+</label>
+
+<br><br>
+
+<label>
+<input type="checkbox" id="assiette">
+ Une seule assiette
+</label>
+
+<br><br>
+
+<label>
+<input type="checkbox" id="marche">
+ Marche effectuée
+</label>
+
+<br><br>
+
+<input type="number"
+id="minutes"
+placeholder="Minutes de marche">
+
+<br><br>
+
+<button onclick="sauvegarder()">
+💾 Enregistrer
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>🤖 Coach Kaha'i</h2>
+
+<div id="coach" class="coach">
+
+Bienvenue dans le défi.
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🏆 Score</h2>
+
+<div id="score"></div>
+
+</div>
+
+<div class="card">
+
+<h2>🔥 Série</h2>
+
+<div id="serie"></div>
+
+</div>
+
+<div class="card">
+
+<h2>🎖 Badges</h2>
+
+<div id="badges"></div>
+
+</div>
+
+<div class="card">
+
+<h2>📖 Historique</h2>
+
+<div id="historique"></div>
+
+</div>
+
+<script>
+
+const citations=[
+"Chaque pas compte.",
+"La discipline bat la motivation.",
+"Une mauvaise journée ne détruit pas une bonne semaine.",
+"Tu es capable de plus que tu ne le crois.",
+"Le changement commence aujourd'hui."
+];
+
+document.getElementById("citation")
+.innerHTML=
+citations[Math.floor(
+Math.random()*citations.length
+)];
+
+const poeDepart=85.1;
+const poeObjectif=75;
+
+const tabDepart=159.6;
+const tabObjectif=145;
+
+function progress(actuel,depart,obj){
+
+let total=depart-obj;
+
+let perdu=depart-actuel;
+
+let pct=(perdu/total)*100;
+
+if(pct<0)pct=0;
+if(pct>100)pct=100;
+
+return Math.round(pct);
+}
+
+function sauvegarder(){
+
+localStorage.setItem(
+"poePoids",
+document.getElementById("poePoids").value
+);
+
+localStorage.setItem(
+"tabPoids",
+document.getElementById("tabPoids").value
+);
+
+localStorage.setItem(
+"soda",
+document.getElementById("soda").checked
+);
+
+localStorage.setItem(
+"assiette",
+document.getElementById("assiette").checked
+);
+
+localStorage.setItem(
+"marche",
+document.getElementById("marche").checked
+);
+
+localStorage.setItem(
+"minutes",
+document.getElementById("minutes").value
+);
+
+const hist=
+JSON.parse(
+localStorage.getItem("historique")
+)||[];
+
+hist.push({
+
+date:new Date()
+.toLocaleDateString(),
+
+poe:document
+.getElementById("poePoids").value,
+
+tab:document
+.getElementById("tabPoids").value
+
+});
+
+localStorage.setItem(
+"historique",
+JSON.stringify(hist)
+);
+
+calculer();
+
+alert("✅ Sauvegardé");
+
+}
+
+function calculer(){
+
+const poe=
+parseFloat(
+localStorage.getItem("poePoids")
+);
+
+const tab=
+parseFloat(
+localStorage.getItem("tabPoids")
+);
+
+if(!isNaN(poe)){
+
+const p=
+progress(
+poe,
+poeDepart,
+poeObjectif
+);
+
+poeBar.style.width=p+"%";
+poeBar.innerHTML=p+"%";
+
+}
+
+if(!isNaN(tab)){
+
+const p=
+progress(
+tab,
+tabDepart,
+tabObjectif
+);
+
+tabBar.style.width=p+"%";
+tabBar.innerHTML=p+"%";
+
+}
+
+let points=0;
+
+if(localStorage.getItem("soda")==="true")
+points+=10;
+
+if(localStorage.getItem("assiette")==="true")
+points+=10;
+
+if(localStorage.getItem("marche")==="true")
+points+=10;
+
+score.innerHTML=
+"🏆 "+points+" / 30 points";
+
+let badges=[];
+
+if(points>=10)
+badges.push("🥤 Sans soda");
+
+if(points>=20)
+badges.push("🍽 Discipline");
+
+if(points==30)
+badges.push("🔥 Journée parfaite");
+
+document.getElementById("badges")
+.innerHTML=
+badges.map(
+b=>"<span class='badge'>"+b+"</span>"
+).join("");
+
+let serie=
+parseInt(
+localStorage.getItem("serie")
+)||0;
+
+let derniereDate=
+localStorage.getItem("jourValide");
+
+let aujourdHui=
+new Date().toDateString();
+
+if(
+points===30 &&
+derniereDate!==aujourdHui
+){
+
+serie++;
+
+localStorage.setItem(
+"serie",
+serie
+);
+
+localStorage.setItem(
+"jourValide",
+aujourdHui
+);
+
+}
+
+document.getElementById("serie")
+.innerHTML=
+serie+" jour(s)";
+
+let message="";
+
+if(points===30){
+
+message=
+"🔥 Journée parfaite. Les trois règles ont été respectées. Continue ainsi.";
+
+}
+else if(points>=20){
+
+message=
+"💪 Très bon travail. Tu es proche d'une journée parfaite.";
+
+}
+else if(points>=10){
+
+message=
+"⚡ Bonne progression. Continue à construire tes habitudes.";
+
+}
+else{
+
+message=
+"🚀 Nouvelle journée, nouvelle chance de progresser.";
+
+}
+
+if(serie>=7){
+
+message+=
+"<br><br>🏆 7 jours de série atteints.";
+
+}
+
+if(serie>=30){
+
+message+=
+"<br><br>👑 Niveau Légende débloqué.";
+
+}
+
+document.getElementById("coach")
+.innerHTML=message;
+
+const historique=
+JSON.parse(
+localStorage.getItem("historique")
+)||[];
+
+document.getElementById("historique")
+.innerHTML=
+historique
+.slice(-10)
+.reverse()
+.map(
+h=>`
+<div>
+📅 ${h.date}
+<br>
+Poe : ${h.poe} kg
+<br>
+Tab : ${h.tab} kg
+<hr>
+</div>`
+)
+.join("");
+
+}
+
+function charger(){
+
+document.getElementById("poePoids").value=
+localStorage.getItem("poePoids")||"";
+
+document.getElementById("tabPoids").value=
+localStorage.getItem("tabPoids")||"";
+
+document.getElementById("soda").checked=
+localStorage.getItem("soda")==="true";
+
+document.getElementById("assiette").checked=
+localStorage.getItem("assiette")==="true";
+
+document.getElementById("marche").checked=
+localStorage.getItem("marche")==="true";
+
+document.getElementById("minutes").value=
+localStorage.getItem("minutes")||"";
+
+calculer();
+
+}
+
+charger();
+
+</script>
+
+</body>
+</html>
