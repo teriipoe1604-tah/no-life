@@ -2,497 +2,232 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>🔥 Défi Duo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Défi Duo</title>
 
 <style>
-
 body{
-background:#121212;
-color:white;
-font-family:Arial,sans-serif;
-padding:15px;
-margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#ff5722;
 }
 
 .card{
-background:#1f1f1f;
-padding:15px;
-margin-bottom:15px;
-border-radius:12px;
-}
-
-h1,h2{
-color:#ff8800;
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,.2);
 }
 
 input{
-width:100%;
-padding:10px;
-margin:5px 0;
-border:none;
-border-radius:8px;
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
 }
 
 button{
-width:100%;
-padding:12px;
-background:#ff8800;
-color:white;
-border:none;
-border-radius:8px;
-font-size:16px;
-font-weight:bold;
+    width:100%;
+    padding:12px;
+    background:#ff5722;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e64a19;
 }
 
 .progress{
-background:#444;
-height:25px;
-border-radius:50px;
-overflow:hidden;
-margin-top:10px;
+    height:25px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
 }
 
-.bar{
-height:100%;
-width:0%;
-background:limegreen;
-text-align:center;
-line-height:25px;
-font-weight:bold;
+.progress-bar{
+    height:100%;
+    background:#4caf50;
+    width:0%;
+    color:white;
+    text-align:center;
+    line-height:25px;
 }
 
-.badge{
-display:inline-block;
-padding:8px 15px;
-margin:5px;
-border-radius:20px;
-background:#ff8800;
+.checklist label{
+    display:block;
+    margin:8px 0;
 }
-
-.coach{
-font-size:18px;
-line-height:1.6;
-}
-
 </style>
-
 </head>
 
 <body>
 
+<div class="container">
+
 <h1>🔥 Défi Duo</h1>
 
 <div class="card">
-<h2>💭 Motivation</h2>
-<p id="citation"></p>
-</div>
+<h2>Poe</h2>
 
-<div class="card">
-
-<h2>👤 Poe</h2>
-
-<input type="number"
-step="0.1"
-id="poePoids"
-placeholder="Poids actuel">
+<label>Poids actuel</label>
+<input type="number" id="poePoids" step="0.1">
 
 <div class="progress">
-<div id="poeBar" class="bar"></div>
+<div id="poeBar" class="progress-bar"></div>
 </div>
 
 </div>
 
 <div class="card">
+<h2>Tab</h2>
 
-<h2>👤 Tab</h2>
-
-<input type="number"
-step="0.1"
-id="tabPoids"
-placeholder="Poids actuel">
+<label>Poids actuel</label>
+<input type="number" id="tabPoids" step="0.1">
 
 <div class="progress">
-<div id="tabBar" class="bar"></div>
+<div id="tabBar" class="progress-bar"></div>
 </div>
 
 </div>
 
 <div class="card">
 
-<h2>✅ Objectifs du jour</h2>
+<h2>Suivi du jour</h2>
 
-<label>
-<input type="checkbox" id="soda">
- Pas de boisson sucrée
-</label>
+<label>Minutes de marche</label>
+<input type="number" id="marche">
 
-<br><br>
+<div class="checklist">
+<label><input type="checkbox" id="eau"> Pas de boisson sucrée</label>
+<label><input type="checkbox" id="assiette"> Une seule assiette</label>
+<label><input type="checkbox" id="marcher"> Marche effectuée</label>
+</div>
 
-<label>
-<input type="checkbox" id="assiette">
- Une seule assiette
-</label>
-
-<br><br>
-
-<label>
-<input type="checkbox" id="marche">
- Marche effectuée
-</label>
-
-<br><br>
-
-<input type="number"
-id="minutes"
-placeholder="Minutes de marche">
-
-<br><br>
-
-<button onclick="sauvegarder()">
-💾 Enregistrer
-</button>
+<button onclick="sauvegarder()">Enregistrer</button>
 
 </div>
 
 <div class="card">
-
-<h2>🤖 Coach Kaha'i</h2>
-
-<div id="coach" class="coach">
-
-Bienvenue dans le défi.
-
+<h2>Résumé</h2>
+<p id="resume"></p>
 </div>
-
-</div>
-
-<div class="card">
-
-<h2>🏆 Score</h2>
-
-<div id="score"></div>
-
-</div>
-
-<div class="card">
-
-<h2>🔥 Série</h2>
-
-<div id="serie"></div>
-
-</div>
-
-<div class="card">
-
-<h2>🎖 Badges</h2>
-
-<div id="badges"></div>
-
-</div>
-
-<div class="card">
-
-<h2>📖 Historique</h2>
-
-<div id="historique"></div>
 
 </div>
 
 <script>
 
-const citations=[
-"Chaque pas compte.",
-"La discipline bat la motivation.",
-"Une mauvaise journée ne détruit pas une bonne semaine.",
-"Tu es capable de plus que tu ne le crois.",
-"Le changement commence aujourd'hui."
-];
+const poeDepart = 85.1;
+const poeObjectif = 75;
 
-document.getElementById("citation")
-.innerHTML=
-citations[Math.floor(
-Math.random()*citations.length
-)];
+const tabDepart = 159.6;
+const tabObjectif = 145;
 
-const poeDepart=85.1;
-const poeObjectif=75;
+function calculerProgression(actuel, depart, objectif){
 
-const tabDepart=159.6;
-const tabObjectif=145;
+let total = depart - objectif;
+let realise = depart - actuel;
 
-function progress(actuel,depart,obj){
+let pourcentage = (realise / total) * 100;
 
-let total=depart-obj;
+if(pourcentage < 0) pourcentage = 0;
+if(pourcentage > 100) pourcentage = 100;
 
-let perdu=depart-actuel;
-
-let pct=(perdu/total)*100;
-
-if(pct<0)pct=0;
-if(pct>100)pct=100;
-
-return Math.round(pct);
+return pourcentage.toFixed(0);
 }
 
 function sauvegarder(){
 
-localStorage.setItem(
-"poePoids",
-document.getElementById("poePoids").value
-);
+localStorage.setItem("poePoids",
+document.getElementById("poePoids").value);
 
-localStorage.setItem(
-"tabPoids",
-document.getElementById("tabPoids").value
-);
+localStorage.setItem("tabPoids",
+document.getElementById("tabPoids").value);
 
-localStorage.setItem(
-"soda",
-document.getElementById("soda").checked
-);
+localStorage.setItem("marche",
+document.getElementById("marche").value);
 
-localStorage.setItem(
-"assiette",
-document.getElementById("assiette").checked
-);
+localStorage.setItem("eau",
+document.getElementById("eau").checked);
 
-localStorage.setItem(
-"marche",
-document.getElementById("marche").checked
-);
+localStorage.setItem("assiette",
+document.getElementById("assiette").checked);
 
-localStorage.setItem(
-"minutes",
-document.getElementById("minutes").value
-);
+localStorage.setItem("marcher",
+document.getElementById("marcher").checked);
 
-const hist=
-JSON.parse(
-localStorage.getItem("historique")
-)||[];
-
-hist.push({
-
-date:new Date()
-.toLocaleDateString(),
-
-poe:document
-.getElementById("poePoids").value,
-
-tab:document
-.getElementById("tabPoids").value
-
-});
-
-localStorage.setItem(
-"historique",
-JSON.stringify(hist)
-);
-
-calculer();
-
-alert("✅ Sauvegardé");
-
+charger();
 }
 
-function calculer(){
+function charger(){
 
-const poe=
-parseFloat(
-localStorage.getItem("poePoids")
-);
+document.getElementById("poePoids").value =
+localStorage.getItem("poePoids") || "";
 
-const tab=
-parseFloat(
-localStorage.getItem("tabPoids")
-);
+document.getElementById("tabPoids").value =
+localStorage.getItem("tabPoids") || "";
+
+document.getElementById("marche").value =
+localStorage.getItem("marche") || "";
+
+document.getElementById("eau").checked =
+localStorage.getItem("eau") === "true";
+
+document.getElementById("assiette").checked =
+localStorage.getItem("assiette") === "true";
+
+document.getElementById("marcher").checked =
+localStorage.getItem("marcher") === "true";
+
+const poe = parseFloat(
+document.getElementById("poePoids").value);
+
+const tab = parseFloat(
+document.getElementById("tabPoids").value);
 
 if(!isNaN(poe)){
 
-const p=
-progress(
+let p = calculerProgression(
 poe,
 poeDepart,
 poeObjectif
 );
 
-poeBar.style.width=p+"%";
-poeBar.innerHTML=p+"%";
-
+document.getElementById("poeBar").style.width = p + "%";
+document.getElementById("poeBar").innerHTML = p + "%";
 }
 
 if(!isNaN(tab)){
 
-const p=
-progress(
+let p = calculerProgression(
 tab,
 tabDepart,
 tabObjectif
 );
 
-tabBar.style.width=p+"%";
-tabBar.innerHTML=p+"%";
-
+document.getElementById("tabBar").style.width = p + "%";
+document.getElementById("tabBar").innerHTML = p + "%";
 }
 
-let points=0;
-
-if(localStorage.getItem("soda")==="true")
-points+=10;
-
-if(localStorage.getItem("assiette")==="true")
-points+=10;
-
-if(localStorage.getItem("marche")==="true")
-points+=10;
-
-score.innerHTML=
-"🏆 "+points+" / 30 points";
-
-let badges=[];
-
-if(points>=10)
-badges.push("🥤 Sans soda");
-
-if(points>=20)
-badges.push("🍽 Discipline");
-
-if(points==30)
-badges.push("🔥 Journée parfaite");
-
-document.getElementById("badges")
-.innerHTML=
-badges.map(
-b=>"<span class='badge'>"+b+"</span>"
-).join("");
-
-let serie=
-parseInt(
-localStorage.getItem("serie")
-)||0;
-
-let derniereDate=
-localStorage.getItem("jourValide");
-
-let aujourdHui=
-new Date().toDateString();
-
-if(
-points===30 &&
-derniereDate!==aujourdHui
-){
-
-serie++;
-
-localStorage.setItem(
-"serie",
-serie
-);
-
-localStorage.setItem(
-"jourValide",
-aujourdHui
-);
-
-}
-
-document.getElementById("serie")
-.innerHTML=
-serie+" jour(s)";
-
-let message="";
-
-if(points===30){
-
-message=
-"🔥 Journée parfaite. Les trois règles ont été respectées. Continue ainsi.";
-
-}
-else if(points>=20){
-
-message=
-"💪 Très bon travail. Tu es proche d'une journée parfaite.";
-
-}
-else if(points>=10){
-
-message=
-"⚡ Bonne progression. Continue à construire tes habitudes.";
-
-}
-else{
-
-message=
-"🚀 Nouvelle journée, nouvelle chance de progresser.";
-
-}
-
-if(serie>=7){
-
-message+=
-"<br><br>🏆 7 jours de série atteints.";
-
-}
-
-if(serie>=30){
-
-message+=
-"<br><br>👑 Niveau Légende débloqué.";
-
-}
-
-document.getElementById("coach")
-.innerHTML=message;
-
-const historique=
-JSON.parse(
-localStorage.getItem("historique")
-)||[];
-
-document.getElementById("historique")
-.innerHTML=
-historique
-.slice(-10)
-.reverse()
-.map(
-h=>`
-<div>
-📅 ${h.date}
-<br>
-Poe : ${h.poe} kg
-<br>
-Tab : ${h.tab} kg
-<hr>
-</div>`
-)
-.join("");
-
-}
-
-function charger(){
-
-document.getElementById("poePoids").value=
-localStorage.getItem("poePoids")||"";
-
-document.getElementById("tabPoids").value=
-localStorage.getItem("tabPoids")||"";
-
-document.getElementById("soda").checked=
-localStorage.getItem("soda")==="true";
-
-document.getElementById("assiette").checked=
-localStorage.getItem("assiette")==="true";
-
-document.getElementById("marche").checked=
-localStorage.getItem("marche")==="true";
-
-document.getElementById("minutes").value=
-localStorage.getItem("minutes")||"";
-
-calculer();
-
+document.getElementById("resume").innerHTML =
+"🚶 Marche : " +
+(localStorage.getItem("marche") || 0) +
+" min";
 }
 
 charger();
